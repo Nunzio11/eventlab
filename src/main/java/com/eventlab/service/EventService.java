@@ -21,9 +21,7 @@ public class EventService {
 
 	public Event createEvent(Event event) {
 		validateEvent(event);
-		if (!event.getDataEvento().isAfter(LocalDateTime.now())) {
-			throw new EventoNonValidoException("La data dell'evento deve essere futura.");
-		}
+		validateFutureDate(event.getDataEvento());
 		return eventRepository.save(event);
 	}
 
@@ -67,6 +65,13 @@ public class EventService {
 
 		if (event.getCapienzaMassima() <= 0) {
 			throw new EventoNonValidoException("La capienza massima deve essere maggiore di zero.");
+		}
+
+	}
+
+	private void validateFutureDate(LocalDateTime dataEvento) {
+		if (!dataEvento.isAfter(LocalDateTime.now())) {
+			throw new EventoNonValidoException("La data dell'evento deve essere futura.");
 		}
 
 	}
