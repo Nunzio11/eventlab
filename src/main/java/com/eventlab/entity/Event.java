@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -21,23 +22,24 @@ public class Event {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@NotBlank
-	@Size(max = 100)
+	@NotBlank(message = "Il titolo dell'evento è obbligatorio")
+	@Size(max = 100, message = "Il titolo non può superare i 100 caratteri")
 	@Column(name = "titolo", nullable = false, length = 100)
 	private String titolo;
 
 	@Column(name = "descrizione", columnDefinition = "TEXT")
 	private String descrizione;
 
-	@NotNull
+	@NotNull(message = "La data dell'evento è obbligatoria")
+	@Future(message = "La data dell'evento deve essere futura")
 	@Column(name = "data_evento", nullable = false)
 	private LocalDateTime dataEvento;
 
-	@NotBlank
+	@NotBlank(message = "Il luogo dell'evento è obbligatorio")
 	@Column(name = "luogo", nullable = false, length = 255)
 	private String luogo;
 
-	@Min(1)
+	@Min(value = 1, message = "La capienza deve essere maggiore di zero")
 	@Column(name = "capienza_massima", nullable = false)
 	private int capienzaMassima;
 

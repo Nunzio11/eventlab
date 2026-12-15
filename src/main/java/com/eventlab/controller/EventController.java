@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.eventlab.entity.Event;
 import com.eventlab.service.EventService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/events")
 public class EventController {
@@ -36,14 +38,14 @@ public class EventController {
 	}
 
 	@PostMapping
-	public ResponseEntity<Event> createEvent(@RequestBody Event event) {
+	public ResponseEntity<Event> createEvent(@Valid @RequestBody Event event) {
 		Event createdEvent = eventService.createEvent(event);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdEvent);
 
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<Event> updateEvent(@PathVariable Long id, @RequestBody Event event) {
+	public ResponseEntity<Event> updateEvent(@PathVariable Long id, @Valid @RequestBody Event event) {
 		Event updatedEvent = eventService.updateEvent(id, event);
 		return ResponseEntity.ok(updatedEvent);
 	}

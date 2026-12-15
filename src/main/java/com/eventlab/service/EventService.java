@@ -37,6 +37,7 @@ public class EventService {
 	public Event updateEvent(Long id, Event updatedEvent) {
 		Event existingEvent = getEventById(id);
 		validateEvent(updatedEvent);
+		validateFutureDate(updatedEvent.getDataEvento());
 
 		existingEvent.setTitolo(updatedEvent.getTitolo());
 		existingEvent.setDescrizione(updatedEvent.getDescrizione());
@@ -70,7 +71,7 @@ public class EventService {
 	}
 
 	private void validateFutureDate(LocalDateTime dataEvento) {
-		if (!dataEvento.isAfter(LocalDateTime.now())) {
+		if (dataEvento != null && !dataEvento.isAfter(LocalDateTime.now())) {
 			throw new EventoNonValidoException("La data dell'evento deve essere futura.");
 		}
 
