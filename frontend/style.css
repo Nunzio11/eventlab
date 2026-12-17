@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  line-height: 1.4;
+  color: #111;
+  background-color: #f4f4f4;
+}
+
+header,
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+}
+
+section {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  max-width: 450px;
+}
+
+label {
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+input,
+select,
+button {
+  padding: 8px;
+  font-size: 1rem;
+}
+
+button {
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+#messaggio {
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #333;
+  background: #eee;
+}
+
+#messaggio.ok {
+  border-color: #1b5e20;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+#messaggio.errore {
+  border-color: #b71c1c;
+  background: #ffebee;
+  color: #b71c1c;
+}
+
+.evento-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.evento-card p {
+  margin: 4px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}

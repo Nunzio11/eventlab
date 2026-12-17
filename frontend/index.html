@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>EventLab</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+	<header>
+		<h1>EventLab</h1>
+	</header>
+
+	<main>
+		<div id="messaggio" role="alert" hidden></div>
+
+		<section aria-labelledby="titolo-eventi">
+			<h2 id="titolo-eventi">Elenco eventi</h2>
+			<div id="lista-eventi"></div>
+		</section>
+
+		<section aria-labelledby="titolo-prenotazione">
+			<h2 id="titolo-prenotazione">Nuova prenotazione</h2>
+			<form id="form-prenotazione">
+				<label for="prenotazione-evento">Evento</label>
+				<select id="prenotazione-evento" name="eventId" required></select>
+
+				<label for="prenotazione-nome">Nome</label>
+				<input id="prenotazione-nome" name="participantName" type="text" required />
+
+				<label for="prenotazione-email">E-mail</label>
+				<input id="prenotazione-email" name="participantEmail" type="email" required />
+
+				<button type="submit">Prenota</button>
+			</form>
+		</section>
+
+		<section aria-labelledby="titolo-crea-evento">
+			<h2 id="titolo-crea-evento">Crea evento</h2>
+			<form id="form-crea-evento">
+				<label for="evento-titolo">Titolo</label>
+				<input id="evento-titolo" name="title" type="text" maxlength="100" required />
+
+				<label for="evento-descrizione">Descrizione</label>
+				<input id="evento-descrizione" name="description" type="text" />
+
+				<label for="evento-data">Data evento</label>
+				<input id="evento-data" name="eventDate" type="datetime-local" required />
+
+				<label for="evento-luogo">Luogo</label>
+				<input id="evento-luogo" name="location" type="text" required />
+
+				<label for="evento-capienza">Capienza massima</label>
+				<input id="evento-capienza" name="maxSeats" type="number" min="1" required />
+
+				<button type="submit">Salva evento</button>
+			</form>
+		</section>
+
+		<section aria-labelledby="titolo-lista-prenotazioni">
+			<h2 id="titolo-lista-prenotazioni">Prenotazioni evento</h2>
+			<label for="filtro-prenotazioni-evento">Seleziona evento</label>
+			<select id="filtro-prenotazioni-evento"></select>
+			<div id="lista-prenotazioni"></div>
+		</section>
+	</main>
+
+	<script src="app.js"></script>
+</body>
+
+</html>
