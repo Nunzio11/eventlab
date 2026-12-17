@@ -2,6 +2,8 @@ const EVENT_API_URL = "http://localhost:8080/api/events";
 const BOOKING_API_URL = "http://localhost:8081/api/bookings";
 
 const messaggioEl = document.getElementById("messaggio");
+const operatoreUsernameEl = document.getElementById("operatore-username");
+const operatorePasswordEl = document.getElementById("operatore-password");
 const listaEventiEl = document.getElementById("lista-eventi");
 const formPrenotazioneEl = document.getElementById("form-prenotazione");
 const selectEventoPrenotazioneEl = document.getElementById("prenotazione-evento");
@@ -18,7 +20,19 @@ function mostraMessaggio(testo, tipo) {
     messaggioEl.hidden = false;
 }
 
+function getBasicAuthHeader() {
+    const username = operatoreUsernameEl?.value.trim() ?? "";
+    const password = operatorePasswordEl?.value ?? "";
+    if (!username || !password) {
+        return null;
+    }
+    return "Basic " + btoa(`${username}:${password}`);
+}
+
 async function leggiErrore(response, messaggioDefault) {
+    if (response.status === 401 || response.status === 403) {
+        return "Accesso operatore non autorizzato: inserisci username e password validi.";
+    }
     try {
         const dati = await response.json();
         if (dati?.message) return dati.message;
@@ -164,8 +178,16 @@ async function caricaPrenotazioni(eventId) {
         return;
     }
 
+    const authHeader = getBasicAuthHeader();
+    if (!authHeader) {
+        listaPrenotazioniEl.innerHTML = "<p>Inserisci le credenziali operatore per consultare le prenotazioni.</p>";
+        return;
+    }
+
     try {
-        const response = await fetch(`${BOOKING_API_URL}/event/${encodeURIComponent(eventId)}`);
+        const response = await fetch(`${BOOKING_API_URL}/event/${encodeURIComponent(eventId)}`, {
+            headers: { Authorization: authHeader }
+        });
         if (!response.ok) {
             throw new Error(await leggiErrore(response, "Impossibile caricare le prenotazioni"));
         }
@@ -179,6 +201,12 @@ async function caricaPrenotazioni(eventId) {
 formCreaEventoEl.addEventListener("submit", async (e) => {
     e.preventDefault();
     messaggioEl.hidden = true;
+
+    const authHeader = getBasicAuthHeader();
+    if (!authHeader) {
+        mostraMessaggio("Inserisci username e password operatore per creare un evento.", "errore");
+        return;
+    }
 
     const titolo = document.getElementById("evento-titolo").value.trim();
     const descrizione = document.getElementById("evento-descrizione").value.trim();
@@ -199,7 +227,10 @@ formCreaEventoEl.addEventListener("submit", async (e) => {
     try {
         const response = await fetch(EVENT_API_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: authHeader
+            },
             body: JSON.stringify({
                 titolo,
                 descrizione: descrizione || null,
@@ -270,12 +301,19 @@ listaPrenotazioniEl.addEventListener("click", async (e) => {
     if (!btn) return;
 
     messaggioEl.hidden = true;
+    const authHeader = getBasicAuthHeader();
+    if (!authHeader) {
+        mostraMessaggio("Inserisci username e password operatore per annullare una prenotazione.", "errore");
+        return;
+    }
+
     const bookingId = btn.dataset.annullaId;
     const eventId = selectFiltroPrenotazioniEl.value;
 
     try {
         const response = await fetch(`${BOOKING_API_URL}/${encodeURIComponent(bookingId)}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: { Authorization: authHeader }
         });
         if (!response.ok) {
             throw new Error(await leggiErrore(response, "Annullamento prenotazione non riuscito"));
