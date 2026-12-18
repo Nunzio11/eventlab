@@ -1,5 +1,6 @@
 package com.bookinglab.config;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -22,8 +23,8 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
 		http.cors(Customizer.withDefaults()).csrf(csrf -> csrf.disable())
-				.authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-
+				.authorizeHttpRequests(auth -> auth.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+						.requestMatchers("/error").permitAll().requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/bookings").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/bookings/event/*/count").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/bookings/event/*").hasRole("OPERATORE")
@@ -40,7 +41,6 @@ public class SecurityConfig {
 				.roles("OPERATORE").build();
 
 		return new InMemoryUserDetailsManager(operatore);
-
 	}
 
 	@Bean

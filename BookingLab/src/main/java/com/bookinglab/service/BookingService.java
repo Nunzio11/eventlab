@@ -7,6 +7,7 @@ import java.net.http.HttpResponse;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -21,17 +22,20 @@ import tools.jackson.databind.ObjectMapper;
 public class BookingService {
 
 	private final BookingRepository bookingRepository;
+	private final String eventServiceUrl;
 	private final HttpClient httpClient = HttpClient.newHttpClient();
 	private final ObjectMapper objectMapper = new ObjectMapper();
 
-	public BookingService(BookingRepository bookingRepository) {
+	public BookingService(BookingRepository bookingRepository,
+			@Value("${event-service.url:http://localhost:8080}") String eventServiceUrl) {
 		this.bookingRepository = bookingRepository;
+		this.eventServiceUrl = eventServiceUrl;
 	}
 
 	public EventoDto chiediEvento(Long eventId) {
 		try {
 			HttpRequest request = HttpRequest.newBuilder()
-					.uri(URI.create("http://localhost:8080/api/events/" + eventId)).GET().build();
+					.uri(URI.create(eventServiceUrl + "/api/events/" + eventId)).GET().build();
 
 			HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
