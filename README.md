@@ -59,6 +59,4 @@ BookingLab (:8081)
 5. Annullare una prenotazione (`DELETE /api/bookings/{id}`) e controllare il posto liberato.
 
 ## Limitazioni note
-- `EventLabApplicationTests` in locale fuori da Docker puo fallire per connessione JDBC/MySQL.
-- Su `Booking`, verificare che `dataCreazione` sia valorizzata prima del salvataggio (service o default SQL) se non si usa `@PrePersist`.
-- Diario di progetto lasciato in sospeso.
+- `EventLabApplicationTests` in locale fuori da Docker può fallire per connessione JDBC/MySQL.
