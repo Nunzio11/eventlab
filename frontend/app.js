@@ -29,13 +29,16 @@ function getBasicAuthHeader() {
     return "Basic " + btoa(`${username}:${password}`);
 }
 
-async function leggiErrore(response, messaggioDefault) {
+async function leggiErrore(response, messaggioDefault, contesto = "") {
     if (response.status === 401 || response.status === 403) {
         return "Accesso operatore non autorizzato: inserisci username e password validi.";
     }
     try {
         const dati = await response.json();
         if (dati?.message) return dati.message;
+        if (response.status === 400 && contesto === "prenotazione") {
+            return "Prenotazione non riuscita: verifica i dati, la disponibilità o che l'e-mail non sia già stata usata per questo evento.";
+        }
         if (dati?.error) return dati.error;
     } catch (_) {}
     return `${messaggioDefault} (HTTP ${response.status})`;
@@ -277,7 +280,7 @@ formPrenotazioneEl.addEventListener("submit", async (e) => {
             body: JSON.stringify({ eventoId, nomePartecipante, emailPartecipante })
         });
         if (!response.ok) {
-            throw new Error(await leggiErrore(response, "Prenotazione non riuscita"));
+            throw new Error(await leggiErrore(response, "Prenotazione non riuscita", "prenotazione"));
         }
 
         formPrenotazioneEl.reset();
